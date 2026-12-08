@@ -9,10 +9,10 @@ import {
   readEntry, readOneFromCount,
 } from '../lib/store'
 
-// Порядок намозов внутри дня: Бомдод → … → Хуфтон (для сортировки «последние сверху»).
-const ORDER = Object.fromEntries(['fajr', 'zuhr', 'asr', 'maghrib', 'isha'].map((id, i) => [id, i]))
+// Порядок намозов внутри дня: Бомдод → … → Хуфтон → Витр (для сортировки «последние сверху»).
+const ORDER = Object.fromEntries(['fajr', 'zuhr', 'asr', 'maghrib', 'isha', 'vitr'].map((id, i) => [id, i]))
 
-// Список каза: сверху самые поздние даты, внутри дня — Хуфтон, Шом, Аср, Пешин, Бомдод.
+// Список каза: сверху самые поздние даты, внутри дня — Витр, Хуфтон, Шом, Аср, Пешин, Бомдод.
 function sortEntries(entries) {
   return [...entries].sort((a, b) =>
     b.date.localeCompare(a.date) || (ORDER[b.prayer] - ORDER[a.prayer]) || (b.createdAt - a.createdAt))
@@ -34,7 +34,7 @@ export default function Dashboard({ onOpenCalc, onOpenJournal }) {
   const [detail, setDetail] = useState(null)  // id намоза для модалки деталей
   const [addFor, setAddFor] = useState(null)  // id намоза для popup «+»
   const sorted = sortEntries(state.entries)
-  // Массовый счёт из калькулятора (без дат) — внизу списка, Хуфтон → Бомдод.
+  // Массовый счёт из калькулятора (без дат) — внизу списка, Витр → Бомдод.
   const bulk = [...PRAYERS].reverse().filter(p => (state.counts[p.id] || 0) > 0)
 
   return (
